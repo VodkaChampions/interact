@@ -1,0 +1,545 @@
+/* =====================================================================
+   SCENE 01 REVERSIBLE PREVIEW (/team-preview)
+   Preserves homepage visual grammar: white grid, clear #fluid-bg,
+   zero boxed cards, black display + cyan italic serif + obsidian dock.
+   ===================================================================== */
+
+.team-preview-page {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-attachment: fixed;
+}
+
+.team-preview-page main {
+  position: relative;
+  z-index: 3;
+}
+
+/* Soft feather behind fixed corner brand & clock so scrolling content never muddies them */
+.preview-top-feather {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.56) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* Desktop pinned cinema track (unpins automatically below 769px & reduced-motion) */
+.presidency-cinema-track {
+  position: relative;
+  scroll-margin-top: 84px;
+}
+
+.presidency-stage {
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(92px, 11vh, 118px) 0 clamp(104px, 13vh, 136px);
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+
+.presidency-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+/* Stacked editorial story beats on Desktop; separated sequentially on Mobile */
+.presidency-copy-stage {
+  position: relative;
+  min-height: 410px;
+}
+
+.presidency-beat {
+  position: relative;
+  will-change: transform, opacity, filter;
+}
+
+html.has-motion .presidency-copy-stage .beat-president,
+html.has-motion .presidency-copy-stage .beat-vice-president {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.presidency-title {
+  margin-bottom: 20px;
+}
+
+.presidency-lead {
+  font-size: clamp(1rem, 1.32vw, 1.18rem);
+  line-height: 1.66;
+  color: var(--ink-500);
+  max-width: 44ch;
+  margin-bottom: 30px;
+}
+
+.presidency-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rotary-blue);
+}
+
+.presidency-scroll-cue i {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rotary-blue), transparent);
+}
+
+.beat-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.beat-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 162, 224, 0.11);
+  color: var(--rotary-blue);
+}
+
+.beat-role {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-500);
+}
+
+.beat-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.55rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  color: var(--ink-900);
+  margin-bottom: 10px;
+}
+
+.beat-headline.is-title-mode {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-900);
+}
+
+.beat-subtag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--rotary-blue);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.beat-desc {
+  font-size: clamp(0.98rem, 1.24vw, 1.12rem);
+  line-height: 1.68;
+  color: var(--ink-500);
+  max-width: 44ch;
+  margin-bottom: 20px;
+}
+
+.beat-duties {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.beat-duties li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
+.beat-duties li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rotary-sky);
+}
+
+/* =====================================================================
+   SYNCHRONIZED RACK-FOCUS OPTICAL DIPTYCH STAGE (RIGHT SIDE)
+   ===================================================================== */
+.presidency-optical-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 58vh, 540px);
+  perspective: 1200px;
+}
+
+.presidency-liaison-svg {
+  position: absolute;
+  inset: -6% -4%;
+  width: 108%;
+  height: 112%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liaison-compass-ring {
+  stroke: rgba(0, 94, 184, 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+}
+
+.liaison-arc-track {
+  stroke: rgba(0, 94, 184, 0.14);
+  stroke-width: 1.25;
+}
+
+.liaison-arc-progress {
+  stroke: var(--rotary-sky);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.presidency-mid-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+.optical-plane {
+  position: absolute;
+  margin: 0;
+  width: clamp(208px, 21.5vw, 276px);
+  z-index: 3;
+  will-change: transform, opacity, filter;
+}
+
+.plane-president {
+  left: 0;
+  top: 9%;
+  z-index: 4;
+}
+
+.plane-vice-president {
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+}
+
+.plane-vice-president .optical-caption {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.optical-mask {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px 68px 16px 36px;
+  overflow: hidden;
+  background: #eff5fb;
+  box-shadow: 0 28px 60px -22px rgba(10, 22, 50, 0.22);
+  clip-path: inset(0% 0% 0% 0% round 16px 68px 16px 36px);
+}
+
+.plane-vice-president .optical-mask {
+  border-radius: 68px 16px 36px 16px;
+  clip-path: inset(0% 0% 0% 0% round 68px 16px 36px 16px);
+}
+
+.optical-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.optical-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 94, 184, 0.08) 0%, rgba(10, 15, 30, 0.16) 100%);
+  pointer-events: none;
+}
+
+.optical-caption {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.optical-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--rotary-blue);
+}
+
+.optical-caption strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.optical-caption small {
+  font-size: 0.8rem;
+  color: var(--ink-500);
+}
+
+.optical-hud {
+  position: absolute;
+  top: -28px;
+  right: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  pointer-events: none;
+}
+
+#optical-hud-chapter {
+  color: var(--rotary-blue);
+  font-weight: 600;
+}
+
+/* =====================================================================
+   CONTINUATION ROADMAP BAND (BELOW SCENE 01 PIN)
+   ===================================================================== */
+.preview-roadmap-section {
+  padding: clamp(64px, 9vw, 120px) 0 clamp(90px, 12vw, 138px);
+}
+
+.preview-roadmap-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.preview-roadmap-note {
+  margin-top: 18px;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.66;
+  color: var(--ink-500);
+  max-width: 44ch;
+}
+
+.preview-roadmap-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 26px;
+  margin-top: 28px;
+}
+
+.preview-sequence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.preview-sequence-list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(248, 250, 253, 0.72);
+}
+
+.preview-sequence-list li.is-built {
+  background: rgba(235, 246, 255, 0.9);
+}
+
+.seq-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rotary-blue);
+}
+
+.preview-sequence-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--ink-900);
+  margin-bottom: 4px;
+}
+
+.preview-sequence-list p {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ink-500);
+}
+
+/* =====================================================================
+   PHONE / TABLET & REDUCED MOTION CLEAN FALLBACKS
+   ===================================================================== */
+@media (max-width: 960px) {
+  .presidency-grid,
+  .preview-roadmap-split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .presidency-copy-stage {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .presidency-stage {
+    min-height: auto;
+    display: block;
+    padding: 96px 0 42px;
+  }
+
+  .presidency-grid {
+    gap: 28px;
+  }
+
+  /* Interleave photos and role stories cleanly on phone without duplicating DOM */
+  .presidency-copy-stage,
+  .presidency-optical-stage {
+    display: contents;
+  }
+
+  .beat-intro {
+    order: 1;
+  }
+
+  .plane-president {
+    order: 2;
+  }
+
+  .beat-president {
+    order: 3;
+    margin-bottom: 16px;
+  }
+
+  .plane-vice-president {
+    order: 4;
+  }
+
+  .beat-vice-president {
+    order: 5;
+  }
+
+  /* Show all Scene 01 beats naturally in readable flow — no pin traps */
+  html.has-motion .presidency-copy-stage .beat-president,
+  html.has-motion .presidency-copy-stage .beat-vice-president {
+    position: static;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    pointer-events: auto;
+  }
+
+  .presidency-scroll-cue,
+  .optical-hud,
+  .presidency-liaison-svg,
+  .presidency-mid-seal {
+    display: none;
+  }
+
+  .optical-plane {
+    position: static;
+    width: 100%;
+    max-width: 380px;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .plane-vice-president .optical-caption {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presidency-stage {
+    min-height: auto;
+    display: block;
+    padding: 112px 0 64px;
+  }
+
+  .presidency-copy-stage .beat-president,
+  .presidency-copy-stage .beat-vice-president {
+    position: static !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    margin-top: 38px;
+  }
+
+  .presidency-scroll-cue,
+  .optical-hud {
+    display: none;
+  }
+
+  .presidency-optical-stage {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .optical-plane {
+    position: static;
+    width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .presidency-liaison-svg,
+  .presidency-mid-seal {
+    display: none;
+  }
+}

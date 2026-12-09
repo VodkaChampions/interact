@@ -1,0 +1,1303 @@
+/* =====================================================================
+   PURE 5-SECTION UNCONVENTIONAL PERSON GALLERY (/team)
+   Zero explainer essays, zero simulations — five sculptural gallery rooms
+   sharing the homepage's pure daylight canvas, light grid, clear #fluid-bg,
+   black display sans + cyan italic serif, and obsidian floating dock.
+   ===================================================================== */
+
+.team-cinema-page {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-attachment: fixed;
+}
+
+.team-cinema-page main {
+  position: relative;
+  z-index: 3;
+}
+
+.cinema-top-feather {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 52%, transparent 100%);
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* Shared Gallery Card Primitives (Clean, Shadow-Light, Zero Box Borders) */
+.gallery-room-head {
+  margin-bottom: clamp(36px, 5vw, 62px);
+}
+
+.gallery-room-head.is-right-aligned {
+  text-align: right;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #eff5fb;
+  box-shadow: 0 28px 64px -26px rgba(10, 22, 50, 0.2);
+}
+
+.portrait-frame img:not(.placeholder-wheel) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-tilt-card {
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.gallery-tilt-card:hover .portrait-frame img:not(.placeholder-wheel) {
+  transform: scale(1.045);
+}
+
+.portrait-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.portrait-placeholder.is-daylight {
+  background: radial-gradient(circle at 50% 42%, rgba(0, 162, 224, 0.14), #f4f8fd 74%);
+  color: rgba(15, 23, 42, 0.34);
+}
+
+.portrait-placeholder.is-soft-tint {
+  background: linear-gradient(155deg, rgba(235, 246, 255, 0.92), rgba(246, 249, 254, 0.96));
+  color: rgba(0, 94, 184, 0.32);
+}
+
+.portrait-placeholder.is-cinema-slate {
+  background: radial-gradient(circle at 50% 45%, rgba(0, 162, 224, 0.18), #0e131d 76%);
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.portrait-placeholder.is-cobalt-wash {
+  background: radial-gradient(circle at 50% 35%, rgba(0, 162, 224, 0.16), #edf5fc 74%);
+  color: rgba(0, 94, 184, 0.38);
+}
+
+.portrait-placeholder span {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.placeholder-wheel {
+  opacity: 0.24;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.placeholder-wheel.is-light {
+  filter: brightness(0) invert(1);
+  opacity: 0.22;
+}
+
+.gallery-tilt-card:hover .placeholder-wheel {
+  transform: rotate(28deg) scale(1.06);
+}
+
+.gallery-card-plate {
+  margin-top: 16px;
+}
+
+.gallery-card-plate.is-centered {
+  text-align: center;
+}
+
+.card-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--rotary-blue);
+  margin-bottom: 6px;
+}
+
+.card-role-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-500);
+  margin-bottom: 4px;
+}
+
+.card-person-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--ink-900);
+}
+
+.card-person-name.is-role-display {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+}
+
+/* =====================================================================
+   ROOM 01: PRESIDENT & VICE PRESIDENT (RACK-FOCUS DUAL GALLERY)
+   ===================================================================== */
+.presidency-cinema-track {
+  position: relative;
+  scroll-margin-top: 84px;
+}
+
+.presidency-stage {
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(84px, 10vh, 104px) 0 clamp(106px, 13vh, 128px);
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+
+.presidency-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(24px, 3.8vw, 56px);
+  align-items: center;
+}
+
+.presidency-copy-stage {
+  position: relative;
+  min-height: 290px;
+}
+
+.presidency-beat {
+  position: relative;
+  will-change: transform, opacity;
+}
+
+html.has-motion .presidency-copy-stage .beat-president,
+html.has-motion .presidency-copy-stage .beat-vice-president {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.presidency-title {
+  margin-bottom: 14px;
+}
+
+.presidency-subline {
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 1.65vw, 1.48rem);
+  font-weight: 500;
+  color: var(--ink-500);
+  margin-bottom: 28px;
+}
+
+.presidency-subline strong {
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.presidency-subline em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  color: var(--rotary-blue);
+}
+
+.presidency-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rotary-blue);
+}
+
+.presidency-scroll-cue i {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rotary-blue), transparent);
+}
+
+.beat-watermark {
+  position: absolute;
+  top: -36px;
+  left: -8px;
+  font-family: var(--font-display);
+  font-size: clamp(5.2rem, 10.5vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: rgba(0, 94, 184, 0.065);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.beat-num {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 162, 224, 0.11);
+  color: var(--rotary-blue);
+  margin-bottom: 16px;
+}
+
+.beat-role-kicker {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-500);
+  margin-bottom: 8px;
+}
+
+.beat-headline {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: var(--ink-900);
+}
+
+.beat-headline.is-title-mode {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.presidency-optical-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 556px);
+  perspective: 1200px;
+}
+
+.presidency-liaison-svg {
+  position: absolute;
+  inset: -6% -4%;
+  width: 108%;
+  height: 112%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liaison-compass-ring {
+  stroke: rgba(0, 94, 184, 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+}
+
+.presidency-mid-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+.optical-plane {
+  position: absolute;
+  margin: 0;
+  width: clamp(265px, 24.5vw, 352px);
+  z-index: 3;
+  will-change: transform, opacity, filter;
+}
+
+.plane-president {
+  left: 0;
+  top: 3%;
+  z-index: 4;
+}
+
+.plane-vice-president {
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+}
+
+.optical-mask {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px 68px 16px 36px;
+  overflow: hidden;
+  background: #eff5fb;
+  box-shadow: 0 28px 60px -22px rgba(10, 22, 50, 0.22);
+}
+
+.plane-vice-president .optical-mask {
+  border-radius: 68px 16px 36px 16px;
+}
+
+.optical-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+}
+
+.optical-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 94, 184, 0.08) 0%, rgba(10, 15, 30, 0.16) 100%);
+  pointer-events: none;
+}
+
+.optical-caption {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.plane-vice-president .optical-caption {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.optical-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--rotary-blue);
+}
+
+.optical-caption strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.optical-caption small {
+  font-size: 0.82rem;
+  color: var(--ink-500);
+}
+
+.optical-hud {
+  position: absolute;
+  top: -28px;
+  right: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  pointer-events: none;
+}
+
+#optical-hud-chapter {
+  color: var(--rotary-blue);
+  font-weight: 600;
+}
+
+/* =====================================================================
+   ROOM 02: PROJECTS DIRECTOR (PARTING WINGS + EXPANDING MONUMENT)
+   ===================================================================== */
+.solo-director-section {
+  position: relative;
+  padding: clamp(72px, 9vw, 130px) 0;
+  overflow: hidden;
+}
+
+.pd-portal-stage {
+  position: relative;
+  min-height: clamp(540px, 74vh, 690px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-wings-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pd-split-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: min(1120px, 88vw);
+  margin: 0;
+  font-size: clamp(3.5rem, 8.6vw, 8rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+
+.pd-wing-left {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #0a0a0a;
+  will-change: transform, opacity;
+}
+
+.pd-wing-right {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rotary-blue);
+  will-change: transform, opacity;
+}
+
+.pd-center-column {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.pd-monument-card {
+  width: clamp(275px, 25vw, 360px);
+  will-change: transform;
+}
+
+.portrait-director-sculpture {
+  height: clamp(325px, 48vh, 430px);
+  aspect-ratio: auto;
+  border-radius: 22px 84px 22px 84px;
+  clip-path: inset(0% round 22px 84px 22px 84px);
+  box-shadow: 0 36px 84px -26px rgba(10, 22, 50, 0.28);
+}
+
+.portrait-placeholder.is-director-atelier {
+  background: radial-gradient(circle at 50% 44%, rgba(0, 162, 224, 0.18), rgba(242, 247, 253, 0.96) 72%);
+  color: rgba(0, 94, 184, 0.42);
+}
+
+.director-orbit-halo {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 94, 184, 0.18);
+  pointer-events: none;
+}
+
+/* =====================================================================
+   ROOM 03: SECRETARY & VICE SECRETARY (ARCHIVAL FOLIO SPREAD)
+   ===================================================================== */
+.secretariat-gallery-section {
+  padding: clamp(72px, 8.5vw, 118px) 0;
+  overflow-x: clip;
+}
+
+.secretariat-folio-head {
+  text-align: center;
+  margin-bottom: clamp(28px, 3.6vw, 46px);
+}
+
+.secretariat-folio-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  transition: opacity 0.3s ease;
+}
+
+.secretariat-spine-hair {
+  width: 1px;
+  min-height: clamp(360px, 46vh, 450px);
+  align-self: stretch;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 94, 184, 0.22) 22%,
+    rgba(0, 162, 224, 0.24) 78%,
+    transparent 100%
+  );
+}
+
+.folio-card {
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease;
+}
+
+.pd-monument-card.gallery-tilt-card {
+  transition: none;
+}
+
+.folio-card .portrait-frame {
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.secretariat-folio-stage:has(.folio-card:hover) .folio-card:not(:hover) {
+  opacity: 0.56;
+}
+
+.folio-card-left {
+  justify-self: end;
+  width: min(100%, 336px);
+}
+
+.folio-card-right {
+  justify-self: start;
+  width: min(100%, 370px);
+  margin-top: clamp(22px, 3vh, 42px);
+}
+
+.portrait-folio-tall {
+  aspect-ratio: 4 / 5;
+  border-radius: 140px 18px 22px 22px;
+}
+
+.portrait-folio-wide {
+  aspect-ratio: 10 / 9;
+  border-radius: 18px 22px 140px 22px;
+}
+
+.portrait-placeholder.is-folio-paper {
+  background: linear-gradient(155deg, #f8fbff 0%, #ebf3fc 100%);
+  color: rgba(0, 94, 184, 0.36);
+}
+
+.portrait-placeholder.is-folio-paper.is-cool-tint {
+  background: linear-gradient(155deg, #f3f9ff 0%, #e4f0fb 100%);
+}
+
+.folio-crop-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgba(0, 94, 184, 0.22);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.gallery-card-plate.is-right-plate {
+  text-align: right;
+}
+
+/* =====================================================================
+   ROOM 04: WEB DIRECTORS (OPEN-WHITE OVERLAPPING SWISS EXHIBITION)
+   ===================================================================== */
+.web-exhibition-section {
+  padding: clamp(56px, 7.5vw, 96px) 0 clamp(68px, 8.5vw, 108px);
+}
+
+.web-exhibition-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(10, 15, 30, 0.08);
+  margin-bottom: clamp(26px, 3.4vw, 42px);
+}
+
+.web-exhibition-meta .gallery-kicker {
+  margin-bottom: 0;
+}
+
+.web-index-pair {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-500);
+}
+
+.web-index-sep {
+  margin: 0 8px;
+  color: var(--rotary-blue);
+  opacity: 0.55;
+}
+
+.web-exhibition-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2.4vw, 32px);
+  align-items: start;
+}
+
+.web-overlap-heading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.web-overlap-line {
+  display: block;
+  will-change: transform;
+  user-select: none;
+}
+
+.web-overlap-line.is-sans {
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, 7.2vw, 5.9rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  color: #0a0a0a;
+  margin-right: clamp(72px, 12vw, 152px);
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.85);
+}
+
+.web-overlap-line.is-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 7.4vw, 6.1rem);
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+  color: var(--rotary-blue);
+  margin-left: clamp(56px, 10vw, 134px);
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.9);
+}
+
+.web-stagger-card {
+  position: relative;
+  z-index: 2;
+  will-change: transform;
+}
+
+.web-stagger-card.gallery-tilt-card {
+  transition: none;
+}
+
+.web-stagger-card.is-web-lead {
+  grid-column: 2 / 6;
+}
+
+.web-stagger-card.is-web-offset {
+  grid-column: 8 / 12;
+  margin-top: clamp(40px, 5vw, 68px);
+}
+
+.portrait-frame.is-web-glass {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(10, 15, 30, 0.085);
+  box-shadow: 0 28px 64px -26px rgba(10, 22, 50, 0.16);
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.38s ease;
+}
+
+.web-stagger-card:hover .portrait-frame.is-web-glass {
+  transform: translateY(-7px) perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  border-color: rgba(0, 162, 224, 0.34);
+  box-shadow: 0 34px 72px -22px rgba(0, 94, 184, 0.2);
+}
+
+.portrait-placeholder.is-web-daylight {
+  background: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.96), rgba(235, 244, 255, 0.82) 78%);
+  color: rgba(10, 15, 30, 0.28);
+}
+
+.portrait-placeholder.is-web-daylight::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 94, 184, 0.08);
+  pointer-events: none;
+}
+
+.portrait-placeholder.is-web-daylight .placeholder-wheel {
+  opacity: 0.16;
+}
+
+/* =====================================================================
+   ROOM 05: VIDEO EDITORS (ANAMORPHIC CUTAWAYS) & GRAPHIC DESIGNERS
+   ===================================================================== */
+.creative-gallery-section {
+  padding: clamp(68px, 9vw, 126px) 0 clamp(64px, 8vw, 108px);
+}
+
+.video-gallery-block {
+  margin-bottom: clamp(88px, 11vw, 148px);
+}
+
+.video-head-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  margin-bottom: clamp(24px, 3.2vw, 38px);
+}
+
+.video-ratio-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--rotary-blue);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 162, 224, 0.08);
+}
+
+.cinema-framing-band {
+  overflow: hidden;
+  padding-block: 6px;
+}
+
+.video-ribbon-strip {
+  display: flex;
+  gap: clamp(24px, 4vw, 48px);
+  width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgba(15, 23, 42, 0.28);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.video-ribbon-strip.is-top {
+  margin-bottom: 16px;
+}
+
+.video-ribbon-strip.is-bottom {
+  margin-top: 16px;
+}
+
+.video-strip-viewport {
+  overflow: hidden;
+  padding-block: 8px 18px;
+}
+
+.video-strip-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 500px));
+  justify-content: center;
+  gap: clamp(28px, 4vw, 52px);
+  padding-inline: clamp(18px, 5vw, 72px);
+  will-change: transform;
+}
+
+.cinema-frame-card {
+  width: 100%;
+  will-change: transform;
+}
+
+.cinema-frame-card.gallery-tilt-card {
+  transition: none;
+}
+
+.portrait-frame.is-widescreen {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #0d121c;
+  box-shadow: 0 32px 68px -28px rgba(10, 15, 30, 0.34);
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease;
+}
+
+.cinema-frame-card:hover .portrait-frame.is-widescreen {
+  transform: scale(1.02) perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  box-shadow:
+    0 36px 76px -22px rgba(10, 15, 30, 0.42),
+    0 12px 32px -12px rgba(56, 189, 248, 0.24);
+}
+
+.viewfinder-reticle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgba(125, 211, 252, 0.24);
+  stroke-width: 1.1;
+  pointer-events: none;
+}
+
+.cinema-frame-corner {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+}
+
+/* 5B: Graphic Designers Editorial Lookbook Spread */
+.design-lookbook-block {
+  padding-top: clamp(56px, 7.5vw, 96px);
+  border-top: 1px solid rgba(10, 15, 30, 0.06);
+}
+
+.design-spread-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: clamp(24px, 3.2vw, 44px);
+}
+
+.gallery-room-head.is-compact {
+  margin-bottom: 0;
+}
+
+.design-index-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-500);
+}
+
+.design-range-rule {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: rgba(0, 94, 184, 0.36);
+}
+
+.design-lookbook-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: start;
+}
+
+.lookbook-person-card {
+  will-change: transform;
+}
+
+.lookbook-person-card.gallery-tilt-card {
+  transition: none;
+}
+
+.lookbook-card-wide {
+  justify-self: end;
+  width: clamp(280px, 31vw, 390px);
+  margin-top: clamp(18px, 2.8vw, 38px);
+}
+
+.lookbook-card-counter {
+  justify-self: start;
+  width: clamp(225px, 21vw, 276px);
+}
+
+.portrait-frame.lookbook-matte-frame {
+  border-radius: 6px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 15, 30, 0.085);
+  box-shadow: 0 30px 66px -26px rgba(10, 22, 50, 0.16);
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.38s ease;
+}
+
+.lookbook-card-wide .lookbook-matte-frame {
+  aspect-ratio: 3 / 4;
+}
+
+.lookbook-card-counter .lookbook-matte-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.lookbook-person-card:hover .portrait-frame.lookbook-matte-frame {
+  transform: translateY(-6px) perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  border-color: rgba(0, 94, 184, 0.24);
+  box-shadow: 0 36px 76px -24px rgba(0, 94, 184, 0.2);
+}
+
+.lookbook-curtain {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  will-change: clip-path, opacity;
+}
+
+.lookbook-media {
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.lookbook-inner-surface {
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.lookbook-inner-surface::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(10, 15, 30, 0.065);
+  pointer-events: none;
+}
+
+.lookbook-inner-surface.is-tone-alabaster {
+  background: linear-gradient(155deg, #f6f8fc 0%, #eaf0f8 100%);
+  color: rgba(10, 15, 30, 0.28);
+}
+
+.lookbook-inner-surface.is-tone-mist {
+  background: linear-gradient(160deg, #eff5fd 0%, #e1ecfa 100%);
+  color: rgba(0, 94, 184, 0.32);
+}
+
+.lookbook-person-card:hover .lookbook-inner-surface {
+  transform: scale(1.03);
+}
+
+.portrait-placeholder .is-serif-glyph {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* =====================================================================
+   RESPONSIVE TABLET & PHONE FLOW
+   ===================================================================== */
+@media (max-width: 960px) {
+  .presidency-grid,
+  .secretariat-folio-stage,
+  .web-exhibition-stage,
+  .design-lookbook-stage {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .secretariat-spine-hair {
+    display: none;
+  }
+
+  .secretariat-folio-head {
+    text-align: left;
+  }
+
+  .folio-card-left,
+  .folio-card-right,
+  .web-stagger-card.is-web-lead,
+  .web-stagger-card.is-web-offset,
+  .lookbook-card-wide,
+  .lookbook-card-counter {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 0;
+  }
+
+  .web-stagger-card {
+    width: min(100%, 380px);
+  }
+
+  .web-overlap-heading {
+    position: static;
+    transform: none;
+    align-items: flex-start;
+    text-align: left;
+    margin-bottom: 8px;
+  }
+
+  .web-overlap-line.is-sans,
+  .web-overlap-line.is-serif {
+    margin: 0;
+  }
+
+  .gallery-card-plate.is-right-plate {
+    text-align: left;
+  }
+
+  .pd-split-title {
+    font-size: clamp(2.8rem, 7.6vw, 5.2rem);
+  }
+
+  .presidency-copy-stage {
+    min-height: 0;
+  }
+
+  .gallery-room-head.is-right-aligned {
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .presidency-stage {
+    min-height: auto;
+    display: block;
+    padding: 96px 0 42px;
+  }
+
+  .presidency-grid {
+    gap: 28px;
+  }
+
+  .presidency-copy-stage,
+  .presidency-optical-stage {
+    display: contents;
+  }
+
+  .beat-intro { order: 1; }
+  .plane-president { order: 2; }
+  .beat-president { order: 3; margin-bottom: 16px; }
+  .plane-vice-president { order: 4; }
+  .beat-vice-president { order: 5; }
+
+  html.has-motion .presidency-copy-stage .beat-president,
+  html.has-motion .presidency-copy-stage .beat-vice-president {
+    position: static;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+
+  .presidency-scroll-cue,
+  .optical-hud,
+  .presidency-liaison-svg,
+  .presidency-mid-seal,
+  .beat-watermark {
+    display: none;
+  }
+
+  .optical-plane {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .plane-vice-president .optical-caption {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .pd-portal-stage {
+    min-height: auto;
+    padding: 52px 0;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .pd-wings-backdrop {
+    position: static;
+    justify-content: flex-start;
+    padding-inline: 18px;
+  }
+
+  .pd-split-title {
+    width: auto;
+    justify-content: flex-start;
+    gap: 12px;
+    font-size: clamp(2.5rem, 10.5vw, 3.3rem);
+  }
+
+  .pd-center-column {
+    align-items: flex-start;
+  }
+
+  .pd-monument-card,
+  .folio-card-left,
+  .folio-card-right,
+  .web-stagger-card,
+  .lookbook-card-wide,
+  .lookbook-card-counter {
+    width: 100%;
+    transform: none !important;
+  }
+
+  .portrait-director-sculpture {
+    height: 410px;
+    clip-path: none !important;
+  }
+
+  .portrait-folio-tall,
+  .portrait-folio-wide,
+  .lookbook-card-wide .lookbook-matte-frame,
+  .lookbook-card-counter .lookbook-matte-frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .pd-monument-card .gallery-card-plate {
+    text-align: left;
+  }
+
+  .gallery-tilt-card,
+  .web-overlap-line,
+  .web-stagger-card,
+  .lookbook-person-card,
+  .video-strip-track,
+  .video-ribbon-strip,
+  .cinema-frame-card,
+  .pd-wing,
+  .folio-card {
+    transform: none !important;
+  }
+
+  .pd-wing,
+  .folio-card,
+  .portrait-frame.is-web-glass,
+  .lookbook-curtain {
+    opacity: 1 !important;
+  }
+
+  .portrait-frame.is-widescreen,
+  .portrait-frame.is-web-glass,
+  .lookbook-curtain {
+    clip-path: none !important;
+  }
+
+  .video-head-split,
+  .design-spread-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .design-spread-head {
+    gap: 14px;
+  }
+
+  .video-strip-track {
+    grid-template-columns: 1fr;
+    padding-inline: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presidency-stage,
+  .pd-portal-stage {
+    min-height: auto;
+    display: block;
+    padding: 72px 0 56px;
+  }
+
+  .presidency-copy-stage .beat-president,
+  .presidency-copy-stage .beat-vice-president {
+    position: static !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    margin-top: 38px;
+  }
+
+  .presidency-scroll-cue,
+  .optical-hud,
+  .presidency-liaison-svg,
+  .presidency-mid-seal,
+  .beat-watermark {
+    display: none;
+  }
+
+  .presidency-optical-stage {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .optical-plane {
+    position: static;
+    width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .pd-wings-backdrop {
+    position: static;
+    margin-bottom: 24px;
+  }
+
+  .pd-split-title {
+    justify-content: center;
+    gap: 18px;
+    font-size: clamp(2.8rem, 6vw, 4.4rem);
+  }
+
+  .gallery-tilt-card,
+  .web-overlap-line,
+  .web-stagger-card,
+  .lookbook-person-card,
+  .lookbook-curtain,
+  .portrait-frame.is-web-glass,
+  .video-strip-track,
+  .video-ribbon-strip,
+  .cinema-frame-card,
+  .portrait-frame.is-widescreen,
+  .pd-wing,
+  .pd-monument-card,
+  .folio-card {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}

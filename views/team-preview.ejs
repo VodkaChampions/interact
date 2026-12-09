@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our Team (Scene 01 Preview) | <%= club.name %></title>
+
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-motion');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/team-preview.css">
+</head>
+<body class="team-preview-page">
+<%- include('partials/site-chrome-top') %>
+
+  <%
+    const members = Array.isArray(leadership.members) ? leadership.members : [];
+    const presData = members[0] || {};
+    const vpData = members[1] || {};
+    const president = {
+      code: '01A',
+      role: presData.role || 'Club President',
+      name: presData.name || 'Guiding Every Assembly',
+      isNamed: Boolean(presData.name),
+      photo: presData.photo || '/static/club-session.jpg',
+      alt: presData.name
+        ? `${presData.name} — ${presData.role || 'Club President'}`
+        : 'High school students gathered during the Interact Club opening ceremony at BDU STEM Center',
+      tag: 'Executive Chair · Rotary Liaison',
+      focus: presData.focus || 'Presides over club assemblies, anchors club vision, and bridges student committees with the Rotary Club of Bahir Dar.',
+      duties: [
+        'Chairs weekly student sessions at BDU STEM Center',
+        'Coordinates vision and initiatives with Rotary Club mentors',
+        'Supports every directorate from planning through completion'
+      ]
+    };
+    const vicePresident = {
+      code: '01B',
+      role: vpData.role || 'Vice President',
+      name: vpData.name || 'Holding the Club Together',
+      isNamed: Boolean(vpData.name),
+      photo: vpData.photo || '/static/club-members.jpg',
+      alt: vpData.name
+        ? `${vpData.name} — ${vpData.role || 'Vice President'}`
+        : 'Interact Club of BDU STEM Center student members together after a Saturday club session',
+      tag: 'Committee Cohesion · Member Onboarding',
+      focus: vpData.focus || 'Welcomes incoming student members across Grades 9–12, aligns directors between Saturdays, and co-pilots assemblies.',
+      duties: [
+        'Onboards incoming Grades 9–12 members into active committees',
+        'Keeps projects, secretaries, and creative leads aligned week to week',
+        'Steps in beside the President whenever club initiatives scale up'
+      ]
+    };
+  %>
+
+  <!-- Soft protective top scrim so fixed corner branding stays readable over scrolling plates -->
+  <div class="preview-top-feather" aria-hidden="true"></div>
+
+  <main>
+    <!-- SCENE 01: SYNCHRONIZED DUAL PRESIDENCY CINEMA -->
+    <section id="team-top" class="presidency-cinema-track" aria-labelledby="presidency-hero-title">
+      <div class="presidency-stage" id="presidency-stage">
+        <div class="container-shell presidency-grid">
+
+          <!-- LEFT SPATIAL NARRATIVE COLUMN -->
+          <div class="presidency-copy-stage">
+            <!-- Beat 0: Opening Hero Thesis -->
+            <div class="presidency-beat beat-intro" id="beat-intro">
+              <span class="gallery-kicker">Chapter 01 &middot; Bahir Dar Executive Presidency</span>
+              <h1 class="editorial-section-title presidency-title" id="presidency-hero-title">
+                President &amp;<br><em>Vice President.</em>
+              </h1>
+              <p class="presidency-lead">
+                Two high school leaders elected together to turn student ideas at BDU STEM Center into calm weekly execution.
+              </p>
+              <div class="presidency-scroll-cue" id="presidency-scroll-cue">
+                <span>Scroll to shift focus</span>
+                <i aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <!-- Beat 1: Club President Deep Focus -->
+            <div class="presidency-beat beat-president" id="beat-president">
+              <div class="beat-eyebrow">
+                <span class="beat-num"><%= president.code %></span>
+                <span class="beat-role"><%= president.role %></span>
+              </div>
+              <h2 class="beat-headline<%= president.isNamed ? '' : ' is-title-mode' %>">
+                <%= president.name %>
+              </h2>
+              <p class="beat-subtag"><%= president.tag %></p>
+              <p class="beat-desc"><%= president.focus %></p>
+              <ul class="beat-duties" aria-label="Club President responsibilities">
+                <% president.duties.forEach((duty) => { %>
+                  <li><%= duty %></li>
+                <% }); %>
+              </ul>
+            </div>
+
+            <!-- Beat 2: Vice President Cross-Focus -->
+            <div class="presidency-beat beat-vice-president" id="beat-vice-president">
+              <div class="beat-eyebrow">
+                <span class="beat-num"><%= vicePresident.code %></span>
+                <span class="beat-role"><%= vicePresident.role %></span>
+              </div>
+              <h2 class="beat-headline<%= vicePresident.isNamed ? '' : ' is-title-mode' %>">
+                <%= vicePresident.name %>
+              </h2>
+              <p class="beat-subtag"><%= vicePresident.tag %></p>
+              <p class="beat-desc"><%= vicePresident.focus %></p>
+              <ul class="beat-duties" aria-label="Vice President responsibilities">
+                <% vicePresident.duties.forEach((duty) => { %>
+                  <li><%= duty %></li>
+                <% }); %>
+              </ul>
+            </div>
+          </div>
+
+          <!-- RIGHT SYNCHRONIZED OPTICAL STAGE (RACK FOCUS DIPTYCH + LIAISON ORBIT) -->
+          <div class="presidency-optical-stage" id="presidency-optical-stage">
+            <!-- Continuous Liaison SVG linking both Presidency planes with scroll progress -->
+            <svg class="presidency-liaison-svg" viewBox="0 0 600 560" fill="none" aria-hidden="true">
+              <circle class="liaison-compass-ring" cx="300" cy="280" r="196" />
+              <path
+                class="liaison-arc-track"
+                d="M 155 415 C 210 175, 390 385, 445 145"
+              />
+              <path
+                id="liaison-arc-progress"
+                class="liaison-arc-progress"
+                d="M 155 415 C 210 175, 390 385, 445 145"
+              />
+            </svg>
+
+            <!-- Background Rotary Crest Mark floating between planes -->
+            <img
+              src="/static/rotary_wheel_clean.svg"
+              width="120"
+              height="120"
+              alt=""
+              class="presidency-mid-seal"
+              id="presidency-mid-seal"
+              aria-hidden="true">
+
+            <!-- Plane A: Club President Documentary Frame -->
+            <figure class="optical-plane plane-president" id="plane-president">
+              <div class="optical-mask">
+                <img
+                  src="<%= president.photo %>"
+                  alt="<%= president.alt %>"
+                  class="optical-img"
+                  decoding="async">
+                <div class="optical-tint" aria-hidden="true"></div>
+              </div>
+              <figcaption class="optical-caption">
+                <span class="optical-code"><%= president.code %></span>
+                <strong><%= president.role %></strong>
+                <small><%= president.isNamed ? president.name : 'Club Leadership' %></small>
+              </figcaption>
+            </figure>
+
+            <!-- Plane B: Vice President Documentary Frame -->
+            <figure class="optical-plane plane-vice-president" id="plane-vice-president">
+              <div class="optical-mask">
+                <img
+                  src="<%= vicePresident.photo %>"
+                  alt="<%= vicePresident.alt %>"
+                  class="optical-img"
+                  decoding="async">
+                <div class="optical-tint" aria-hidden="true"></div>
+              </div>
+              <figcaption class="optical-caption">
+                <span class="optical-code"><%= vicePresident.code %></span>
+                <strong><%= vicePresident.role %></strong>
+                <small><%= vicePresident.isNamed ? vicePresident.name : 'Fellowship & Alignment' %></small>
+              </figcaption>
+            </figure>
+
+            <!-- Live Optical Telemetry Stamp (Desktop Cinema Aid, Minimal Monospace) -->
+            <div class="optical-hud" aria-hidden="true">
+              <span id="optical-hud-chapter">SCENE 01 · OPENING</span>
+              <span id="optical-hud-focus">PRESIDENT &amp; VICE PRESIDENT</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW HORIZON SUMMARY & ROLLBACK-SAFE COMPARISON -->
+    <section class="preview-roadmap-section" aria-labelledby="roadmap-title">
+      <div class="container-shell preview-roadmap-split">
+        <div class="preview-roadmap-head">
+          <span class="gallery-kicker">Scene 01 Prototype &middot; Continuation Map</span>
+          <h2 class="editorial-section-title" id="roadmap-title">
+            Next scenes <em>in the film.</em>
+          </h2>
+          <p class="preview-roadmap-note">
+            This prototype tests only the opening President &amp; Vice President scene cleanly beside the live team page. Subsequent scenes will shape spatial media around each team's craft.
+          </p>
+          <div class="preview-roadmap-actions">
+            <a href="/team" class="btn-primary">Compare with current /team &rarr;</a>
+            <a href="/projects" class="inline-action-link">Projects and Events &rarr;</a>
+          </div>
+        </div>
+
+        <ol class="preview-sequence-list" aria-label="Planned team story sequence">
+          <li class="is-built">
+            <span class="seq-num">01</span>
+            <div>
+              <strong>President &amp; Vice President</strong>
+              <p>Dual rack-focus spatial planes uniting executive chairing with member fellowship (Built in this preview).</p>
+            </div>
+          </li>
+          <li>
+            <span class="seq-num">02</span>
+            <div>
+              <strong>Projects Director / Secretariat</strong>
+              <p>Projects Director initiatives and Secretary / Vice Secretary documentation &amp; Saturday cadence.</p>
+            </div>
+          </li>
+          <li>
+            <span class="seq-num">03</span>
+            <div>
+              <strong>Web Directors</strong>
+              <p>Interactive code canvas and responsive digital storytelling built around live club tools.</p>
+            </div>
+          </li>
+          <li>
+            <span class="seq-num">04</span>
+            <div>
+              <strong>Video Editors &amp; Graphic Designers</strong>
+              <p>Widescreen motion cutaways, rhythmic typography systems, and visual campaign craft.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="/static/main.js"></script>
+  <script src="/static/team-preview.js"></script>
+</body>
+</html>

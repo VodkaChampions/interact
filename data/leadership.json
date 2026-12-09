@@ -1,0 +1,82 @@
+{
+  "_howToUpdate": "Add student names and portrait image paths (e.g. \"/static/team/president.jpg\") in any section below. Leaving name blank displays the clean role title until announced.",
+  "term": "Executive Board & Creative Teams",
+  "presidency": [
+    {
+      "code": "01A",
+      "role": "Club President",
+      "name": "",
+      "photo": "",
+      "fallbackPhoto": "/static/club-session.jpg"
+    },
+    {
+      "code": "01B",
+      "role": "Vice President",
+      "name": "",
+      "photo": "",
+      "fallbackPhoto": "/static/club-members.jpg"
+    }
+  ],
+  "projectsDirector": {
+    "code": "02",
+    "role": "Projects Director",
+    "name": "",
+    "photo": ""
+  },
+  "secretariat": [
+    {
+      "code": "03A",
+      "role": "Secretary",
+      "name": "",
+      "photo": ""
+    },
+    {
+      "code": "03B",
+      "role": "Vice Secretary",
+      "name": "",
+      "photo": ""
+    }
+  ],
+  "webDirectors": [
+    {
+      "code": "04A",
+      "role": "Web Director",
+      "name": "",
+      "photo": ""
+    },
+    {
+      "code": "04B",
+      "role": "Web Director",
+      "name": "",
+      "photo": ""
+    }
+  ],
+  "videoEditors": [
+    {
+      "code": "05A",
+      "role": "Video Editor",
+      "name": "",
+      "photo": ""
+    },
+    {
+      "code": "05B",
+      "role": "Video Editor",
+      "name": "",
+      "photo": ""
+    }
+  ],
+  "graphicDesigners": [
+    {
+      "code": "06A",
+      "role": "Graphic Designer",
+      "name": "",
+      "photo": ""
+    },
+    {
+      "code": "06B",
+      "role": "Graphic Designer",
+      "name": "",
+      "photo": ""
+    }
+  ]
+}

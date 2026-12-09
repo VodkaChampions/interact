@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gallery | <%= club.name %></title>
+
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-motion');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="visual-gallery-page">
+<%- include('partials/site-chrome-top') %>
+
+  <%
+    const items = Array.isArray(galleryItems) ? galleryItems : [];
+    const categories = [];
+    const seenCats = new Set();
+    items.forEach((item) => {
+      if (item.category && !seenCats.has(item.category)) {
+        seenCats.add(item.category);
+        categories.push({ id: item.category, label: item.categoryLabel || item.category });
+      }
+    });
+  %>
+
+  <main>
+    <section id="gallery-top" class="vg-minimal-top" aria-labelledby="vg-heading">
+      <div class="container-shell vg-minimal-bar">
+        <div class="vg-top-left">
+          <h1 class="vg-quiet-title" id="vg-heading">Gallery<em>.</em></h1>
+
+          <% if (categories.length > 1) { %>
+            <div class="vg-filters" role="tablist" aria-label="Filter photographs by category">
+              <button type="button" class="gallery-filter-btn vg-filter-btn is-active" data-vg-filter="all" role="tab" aria-selected="true">All</button>
+              <% categories.forEach((cat) => { %>
+                <button type="button" class="gallery-filter-btn vg-filter-btn" data-vg-filter="<%= cat.id %>" role="tab" aria-selected="false"><%= cat.label %></button>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
+
+        <button type="button" class="vg-add-btn" id="vg-open-drawer-btn" data-vg-open-drawer>
+          <span class="vg-add-plus" aria-hidden="true">+</span>
+          <span>Add photos</span>
+        </button>
+      </div>
+    </section>
+
+    <% if (items.length === 0) { %>
+      <section class="vg-empty-stage" id="vg-empty-stage" aria-label="Gallery canvas">
+        <div class="container-shell">
+          <div class="vg-glass-constellation" id="vg-glass-constellation">
+            <button type="button" class="vg-glass-plane is-p1" data-vg-depth="0.45" data-vg-open-drawer aria-label="Add photographs to gallery"></button>
+
+            <button type="button" class="vg-glass-plane is-p2" data-vg-depth="0.85" data-vg-open-drawer aria-label="Add photographs to gallery">
+              <img src="/static/rotary_wheel_clean.svg" width="44" height="44" alt="" class="vg-plane-wheel">
+            </button>
+
+            <button type="button" class="vg-glass-plane is-p3" data-vg-depth="0.6" data-vg-open-drawer aria-label="Add photographs to gallery"></button>
+
+            <button type="button" class="vg-glass-plane is-p4" data-vg-depth="1.0" data-vg-open-drawer aria-label="Add photographs to gallery"></button>
+
+            <button type="button" class="vg-glass-plane is-p5" data-vg-depth="0.7" data-vg-open-drawer aria-label="Add photographs to gallery">
+              <span class="vg-plane-plus" aria-hidden="true">+</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    <% } else { %>
+      <section class="vg-wall-section" aria-label="Club Photographs">
+        <div class="container-shell">
+          <div class="vg-masonry-grid" id="vg-masonry-grid">
+            <% items.forEach((item, idx) => { %>
+              <figure class="vg-card" data-vg-category="<%= item.category %>" data-slow-reveal>
+                <button
+                  type="button"
+                  class="vg-card-trigger"
+                  data-vg-index="<%= idx %>"
+                  data-vg-src="<%= item.src %>"
+                  data-vg-title="<%= item.title %>"
+                  data-vg-caption="<%= item.caption %>"
+                  data-vg-cat="<%= item.categoryLabel %>"
+                  aria-label="Inspect photograph <%= item.title || idx + 1 %>">
+                  <div class="vg-card-frame">
+                    <div class="vg-card-curtain" data-vg-curtain>
+                      <img src="<%= item.src %>" alt="<%= item.caption || item.title || 'Interact Club photograph' %>" class="vg-card-img" loading="lazy" decoding="async">
+                    </div>
+                    <span class="diptych-inspect-pill" aria-hidden="true">Inspect &#8599;</span>
+                  </div>
+                </button>
+                <% if (item.title || item.caption) { %>
+                  <figcaption class="vg-card-meta">
+                    <% if (item.title) { %>
+                      <strong class="vg-card-title"><%= item.title %></strong>
+                    <% } %>
+                    <% if (item.caption) { %>
+                      <span class="vg-card-caption"><%= item.caption %></span>
+                    <% } %>
+                  </figcaption>
+                <% } %>
+              </figure>
+            <% }); %>
+          </div>
+        </div>
+      </section>
+    <% } %>
+  </main>
+
+  <!-- Airy Slide-Over Photograph Uploader Drawer -->
+  <div id="vg-upload-drawer" class="initiative-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="vg-drawer-title" hidden>
+    <div class="initiative-drawer-panel vg-drawer-panel">
+      <button type="button" class="drawer-close-btn" id="vg-drawer-close" aria-label="Close photo uploader">&times;</button>
+
+      <div class="vg-drawer-head">
+        <h2 id="vg-drawer-title">Add <em>photos.</em></h2>
+      </div>
+
+      <form id="vg-upload-form" class="vg-upload-form" novalidate>
+        <label class="vg-dropzone" id="vg-dropzone" for="vg-file-input">
+          <input
+            type="file"
+            id="vg-file-input"
+            name="photos"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+            multiple
+            class="sr-only">
+          <span class="vg-drop-icon" aria-hidden="true">+</span>
+          <strong>Drop images or click to browse</strong>
+          <small>JPEG, PNG, WebP, AVIF</small>
+        </label>
+
+        <div class="vg-preview-grid" id="vg-preview-grid" hidden></div>
+
+        <div class="vg-field-row">
+          <label class="vg-field-label" for="vg-title-input">Title <small>(optional)</small></label>
+          <input type="text" id="vg-title-input" class="vg-text-input" maxlength="90" placeholder="Optional title">
+        </div>
+
+        <div class="vg-field-row">
+          <label class="vg-field-label" for="vg-caption-input">Caption <small>(optional)</small></label>
+          <input type="text" id="vg-caption-input" class="vg-text-input" maxlength="180" placeholder="Optional note">
+        </div>
+
+        <div class="vg-field-row">
+          <span class="vg-field-label">Collection</span>
+          <div class="vg-cat-picks" role="radiogroup" aria-label="Collection category">
+            <label class="vg-cat-chip"><input type="radio" name="vg-category" value="events" checked><span>Events</span></label>
+            <label class="vg-cat-chip"><input type="radio" name="vg-category" value="service"><span>Community Service</span></label>
+            <label class="vg-cat-chip"><input type="radio" name="vg-category" value="fellowship"><span>Fellowship</span></label>
+            <label class="vg-cat-chip"><input type="radio" name="vg-category" value="campus"><span>Campus</span></label>
+          </div>
+        </div>
+
+        <p class="vg-upload-status" id="vg-upload-status" role="status" aria-live="polite"></p>
+
+        <div class="vg-drawer-actions">
+          <button type="submit" class="btn-primary" id="vg-submit-btn" disabled>Upload &rarr;</button>
+          <span class="vg-folder-tip">Or drop images into <code>static/gallery/</code></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="vg-lightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="vg-lightbox-title" hidden>
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter" id="vg-lightbox-counter">01 / 01</span>
+      <button type="button" class="lightbox-close-btn" id="vg-lightbox-close" aria-label="Close photograph">&times;</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav-btn is-prev" id="vg-lightbox-prev" aria-label="Previous photograph">&larr;</button>
+      <figure class="lightbox-figure">
+        <img id="vg-lightbox-img" src="" alt="">
+        <figcaption class="lightbox-caption">
+          <strong id="vg-lightbox-title"></strong>
+          <span id="vg-lightbox-desc"></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav-btn is-next" id="vg-lightbox-next" aria-label="Next photograph">&rarr;</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="/static/main.js"></script>
+  <script src="/static/gallery.js"></script>
+</body>
+</html>

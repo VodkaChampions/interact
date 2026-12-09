@@ -1,0 +1,43 @@
+<%
+  const publishedProjects = (club.projects || []).filter(project => project.title);
+  const chapters = publishedProjects.length
+    ? publishedProjects.map((project, index) => ({
+        num: project.num || `0${index + 1}`,
+        tag: project.tag || 'Community Initiative',
+        title: project.title,
+        desc: project.desc,
+        ctaDetail: project.impact || project.desc
+      }))
+    : (club.focusTracks || []);
+%>
+<section id="projects-section" class="projects-section" aria-labelledby="projects-title">
+  <div class="projects-pin-wrap">
+    <div class="projects-horizon-top container-shell">
+      <div>
+        <h2 class="editorial-section-title" id="projects-title">What We <em>Do</em></h2>
+      </div>
+
+      <div class="horizon-arrows">
+        <button type="button" class="horizon-arrow-btn" id="proj-prev" aria-label="Previous initiative">&larr;</button>
+        <button type="button" class="horizon-arrow-btn" id="proj-next" aria-label="Next initiative">&rarr;</button>
+      </div>
+    </div>
+
+    <div class="projects-runway-viewport">
+      <div class="projects-runway" id="projects-track">
+        <% chapters.forEach((chapter, index) => { %>
+          <article class="initiative-chapter" data-card-index="<%= index %>">
+            <div class="chapter-aura" aria-hidden="true"></div>
+            <div class="chapter-content">
+              <span class="chapter-kicker"><%= chapter.tag %></span>
+              <h3><%= chapter.title %></h3>
+              <div class="chapter-body-offset">
+                <p><%= chapter.desc %></p>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</section>

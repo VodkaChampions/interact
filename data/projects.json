@@ -1,0 +1,24 @@
+{
+  "_howToUpdate": "Add verified Projects and Events entries below. Each entry renders as an exhibition chronicle on /projects.",
+  "projects": [
+    {
+      "id": "opening-ceremony",
+      "category": "events",
+      "categoryLabel": "Events · Opening Ceremony",
+      "date": "Inaugural Ceremony · BDU STEM Center",
+      "title": "Club Opening Ceremony",
+      "desc": "High school students gathered at the Bahir Dar University STEM Center to launch the Interact Club, listen to opening remarks, and connect as founding members.",
+      "photos": [
+        {
+          "src": "/static/club-session.jpg",
+          "caption": "Opening remarks during the club’s inaugural ceremony at the BDU STEM Center."
+        },
+        {
+          "src": "/static/club-members.jpg",
+          "caption": "Founding student members gathered together at the close of the opening ceremony."
+        }
+      ],
+      "impact": null
+    }
+  ]
+}

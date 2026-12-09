@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our Team | <%= club.name %></title>
+
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-motion');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/team-cinema.css">
+</head>
+<body class="team-cinema-page">
+<%- include('partials/site-chrome-top') %>
+
+  <%
+    const formatPerson = (raw = {}, fallbackCode = '01', fallbackRole = 'Member') => {
+      const role = raw.role || fallbackRole;
+      const name = (raw.name || '').trim();
+      const initials = (name || role)
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((w) => w[0])
+        .join('')
+        .slice(0, 3)
+        .toUpperCase();
+      return {
+        code: raw.code || fallbackCode,
+        role,
+        name,
+        hasName: Boolean(name),
+        photo: raw.photo || raw.fallbackPhoto || '',
+        alt: name ? `${name} — ${role}` : role,
+        initials
+      };
+    };
+
+    const presArr = Array.isArray(leadership.presidency) ? leadership.presidency : [];
+    const president = formatPerson(
+      { fallbackPhoto: '/static/club-session.jpg', ...presArr[0] },
+      '01A',
+      'Club President'
+    );
+    const vicePresident = formatPerson(
+      { fallbackPhoto: '/static/club-members.jpg', ...presArr[1] },
+      '01B',
+      'Vice President'
+    );
+    const projectsDirector = formatPerson(leadership.projectsDirector || {}, '02', 'Projects Director');
+    const secretariat = (Array.isArray(leadership.secretariat) ? leadership.secretariat : [])
+      .map((p, i) => formatPerson(p, i === 0 ? '03A' : '03B', i === 0 ? 'Secretary' : 'Vice Secretary'));
+    const webDirectors = (Array.isArray(leadership.webDirectors) ? leadership.webDirectors : [])
+      .map((p, i) => formatPerson(p, `04${String.fromCharCode(65 + i)}`, 'Web Director'));
+    const videoEditors = (Array.isArray(leadership.videoEditors) ? leadership.videoEditors : [])
+      .map((p, i) => formatPerson(p, `05${String.fromCharCode(65 + i)}`, 'Video Editor'));
+    const graphicDesigners = (Array.isArray(leadership.graphicDesigners) ? leadership.graphicDesigners : [])
+      .map((p, i) => formatPerson(p, `06${String.fromCharCode(65 + i)}`, 'Graphic Designer'));
+  %>
+
+  <!-- Soft top light feather preserving fixed corner logo & EAT clock legibility -->
+  <div class="cinema-top-feather" aria-hidden="true"></div>
+
+  <main>
+    <!-- ================================================================
+         ROOM 01: PRESIDENT & VICE PRESIDENT (RACK-FOCUS DUAL GALLERY)
+         ================================================================ -->
+    <section id="team-top" class="presidency-cinema-track" aria-labelledby="presidency-hero-title">
+      <div class="presidency-stage" id="presidency-stage">
+        <div class="container-shell presidency-grid">
+
+          <div class="presidency-copy-stage">
+            <div class="presidency-beat beat-intro" id="beat-intro">
+              <span class="gallery-kicker">01 &middot; The Presidency</span>
+              <h1 class="editorial-section-title presidency-title" id="presidency-hero-title">
+                Our <em>Team.</em>
+              </h1>
+              <p class="presidency-subline">
+                <strong>President</strong> &amp; <em>Vice President</em>
+              </p>
+              <div class="presidency-scroll-cue" id="presidency-scroll-cue">
+                <span>Scroll to tour gallery</span>
+                <i aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <div class="presidency-beat beat-president" id="beat-president">
+              <span class="beat-watermark" aria-hidden="true"><%= president.code %></span>
+              <span class="beat-num"><%= president.code %></span>
+              <% if (president.hasName) { %>
+                <span class="beat-role-kicker"><%= president.role %></span>
+                <h2 class="beat-headline"><%= president.name %></h2>
+              <% } else { %>
+                <h2 class="beat-headline is-title-mode"><%= president.role %></h2>
+              <% } %>
+            </div>
+
+            <div class="presidency-beat beat-vice-president" id="beat-vice-president">
+              <span class="beat-watermark" aria-hidden="true"><%= vicePresident.code %></span>
+              <span class="beat-num"><%= vicePresident.code %></span>
+              <% if (vicePresident.hasName) { %>
+                <span class="beat-role-kicker"><%= vicePresident.role %></span>
+                <h2 class="beat-headline"><%= vicePresident.name %></h2>
+              <% } else { %>
+                <h2 class="beat-headline is-title-mode"><%= vicePresident.role %></h2>
+              <% } %>
+            </div>
+          </div>
+
+          <div class="presidency-optical-stage" id="presidency-optical-stage">
+            <svg class="presidency-liaison-svg" viewBox="0 0 600 560" fill="none" aria-hidden="true">
+              <circle class="liaison-compass-ring" cx="300" cy="280" r="196" />
+            </svg>
+
+            <img
+              src="/static/rotary_wheel_clean.svg"
+              width="120"
+              height="120"
+              alt=""
+              class="presidency-mid-seal"
+              id="presidency-mid-seal"
+              aria-hidden="true">
+
+            <figure class="optical-plane plane-president" id="plane-president">
+              <div class="optical-mask">
+                <img src="<%= president.photo %>" alt="<%= president.alt %>" class="optical-img" decoding="async">
+                <div class="optical-tint" aria-hidden="true"></div>
+              </div>
+              <figcaption class="optical-caption">
+                <span class="optical-code"><%= president.code %></span>
+                <strong><%= president.hasName ? president.name : president.role %></strong>
+                <% if (president.hasName) { %><small><%= president.role %></small><% } %>
+              </figcaption>
+            </figure>
+
+            <figure class="optical-plane plane-vice-president" id="plane-vice-president">
+              <div class="optical-mask">
+                <img src="<%= vicePresident.photo %>" alt="<%= vicePresident.alt %>" class="optical-img" decoding="async">
+                <div class="optical-tint" aria-hidden="true"></div>
+              </div>
+              <figcaption class="optical-caption">
+                <span class="optical-code"><%= vicePresident.code %></span>
+                <strong><%= vicePresident.hasName ? vicePresident.name : vicePresident.role %></strong>
+                <% if (vicePresident.hasName) { %><small><%= vicePresident.role %></small><% } %>
+              </figcaption>
+            </figure>
+
+            <div class="optical-hud" aria-hidden="true">
+              <span id="optical-hud-chapter">ROOM 01 · PRESIDENCY</span>
+              <span id="optical-hud-focus">PRESIDENT &amp; VICE PRESIDENT</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ROOM 02: PROJECTS DIRECTOR (PARTING WINGS + EXPANDING MONUMENT)
+         ================================================================ -->
+    <section id="scene-projects-director" class="solo-director-section" aria-labelledby="pd-heading">
+      <div class="pd-portal-stage" id="pd-portal-stage">
+        <div class="pd-wings-backdrop" aria-hidden="false">
+          <h2 class="pd-split-title" id="pd-heading">
+            <span class="pd-wing pd-wing-left" id="pd-wing-left">Projects</span>
+            <em class="pd-wing pd-wing-right" id="pd-wing-right">Director.</em>
+          </h2>
+        </div>
+
+        <div class="container-shell pd-center-column">
+          <span class="gallery-kicker">02 &middot; Direction</span>
+
+          <article class="pd-monument-card gallery-tilt-card" id="pd-monument-card">
+            <div class="portrait-frame portrait-director-sculpture" id="pd-iris-frame">
+              <% if (projectsDirector.photo) { %>
+                <img src="<%= projectsDirector.photo %>" alt="<%= projectsDirector.alt %>" loading="lazy" decoding="async">
+              <% } else { %>
+                <div class="portrait-placeholder is-director-atelier" aria-hidden="true">
+                  <div class="director-orbit-halo"></div>
+                  <img src="/static/rotary_wheel_clean.svg" width="74" height="74" alt="" class="placeholder-wheel">
+                  <span><%= projectsDirector.initials %></span>
+                </div>
+              <% } %>
+            </div>
+            <div class="gallery-card-plate is-centered">
+              <span class="card-code"><%= projectsDirector.code %></span>
+              <% if (projectsDirector.hasName) { %>
+                <span class="card-role-sub"><%= projectsDirector.role %></span>
+                <h3 class="card-person-name"><%= projectsDirector.name %></h3>
+              <% } else { %>
+                <h3 class="card-person-name is-role-display"><%= projectsDirector.role %></h3>
+              <% } %>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ROOM 03: SECRETARY & VICE SECRETARY (ARCHIVAL FOLIO SPREAD)
+         ================================================================ -->
+    <section id="scene-secretariat" class="secretariat-gallery-section" aria-labelledby="sec-heading">
+      <div class="container-shell">
+        <div class="secretariat-folio-head">
+          <span class="gallery-kicker">03 &middot; Secretariat</span>
+          <h2 class="editorial-section-title" id="sec-heading">
+            Secretary &amp; <em>Vice Secretary.</em>
+          </h2>
+        </div>
+
+        <div class="secretariat-folio-stage" id="secretariat-folio-stage">
+          <% const secPrimary = secretariat[0] || formatPerson({}, '03A', 'Secretary'); %>
+          <% const secDeputy = secretariat[1] || formatPerson({}, '03B', 'Vice Secretary'); %>
+
+          <article class="folio-card folio-card-left gallery-tilt-card" id="folio-card-0">
+            <div class="portrait-frame portrait-folio-tall">
+              <% if (secPrimary.photo) { %>
+                <img src="<%= secPrimary.photo %>" alt="<%= secPrimary.alt %>" loading="lazy" decoding="async">
+              <% } else { %>
+                <div class="portrait-placeholder is-folio-paper" aria-hidden="true">
+                  <svg class="folio-crop-marks" viewBox="0 0 100 120" fill="none" preserveAspectRatio="none">
+                    <path d="M 82 10 L 90 10 L 90 18 M 10 102 L 10 110 L 18 110 M 82 110 L 90 110 L 90 102" />
+                  </svg>
+                  <img src="/static/rotary_wheel_clean.svg" width="58" height="58" alt="" class="placeholder-wheel">
+                  <span><%= secPrimary.initials %></span>
+                </div>
+              <% } %>
+            </div>
+            <div class="gallery-card-plate">
+              <span class="card-code"><%= secPrimary.code %></span>
+              <% if (secPrimary.hasName) { %>
+                <span class="card-role-sub"><%= secPrimary.role %></span>
+                <h3 class="card-person-name"><%= secPrimary.name %></h3>
+              <% } else { %>
+                <h3 class="card-person-name is-role-display"><%= secPrimary.role %></h3>
+              <% } %>
+            </div>
+          </article>
+
+          <div class="secretariat-spine-hair" aria-hidden="true"></div>
+
+          <article class="folio-card folio-card-right gallery-tilt-card" id="folio-card-1">
+            <div class="portrait-frame portrait-folio-wide">
+              <% if (secDeputy.photo) { %>
+                <img src="<%= secDeputy.photo %>" alt="<%= secDeputy.alt %>" loading="lazy" decoding="async">
+              <% } else { %>
+                <div class="portrait-placeholder is-folio-paper is-cool-tint" aria-hidden="true">
+                  <svg class="folio-crop-marks" viewBox="0 0 120 108" fill="none" preserveAspectRatio="none">
+                    <path d="M 12 20 L 12 10 L 22 10 M 98 10 L 108 10 L 108 20 M 12 88 L 12 98 L 22 98" />
+                  </svg>
+                  <img src="/static/rotary_wheel_clean.svg" width="58" height="58" alt="" class="placeholder-wheel">
+                  <span><%= secDeputy.initials %></span>
+                </div>
+              <% } %>
+            </div>
+            <div class="gallery-card-plate is-right-plate">
+              <span class="card-code"><%= secDeputy.code %></span>
+              <% if (secDeputy.hasName) { %>
+                <span class="card-role-sub"><%= secDeputy.role %></span>
+                <h3 class="card-person-name"><%= secDeputy.name %></h3>
+              <% } else { %>
+                <h3 class="card-person-name is-role-display"><%= secDeputy.role %></h3>
+              <% } %>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ROOM 04: WEB DIRECTORS (OPEN-WHITE OVERLAPPING EXHIBITION)
+         ================================================================ -->
+    <section id="scene-web-directors" class="web-exhibition-section" aria-labelledby="web-heading">
+      <div class="container-shell">
+        <div class="web-exhibition-meta">
+          <span class="gallery-kicker">04 &middot; Web Team</span>
+          <span class="web-index-pair" aria-hidden="true">
+            <% webDirectors.forEach((person, idx) => { %>
+              <span class="web-index-tag"><%= person.code %></span><% if (idx < webDirectors.length - 1) { %><span class="web-index-sep">/</span><% } %>
+            <% }); %>
+          </span>
+        </div>
+
+        <div class="web-exhibition-stage" id="web-exhibition-stage">
+          <div class="web-overlap-heading" aria-hidden="true">
+            <span class="web-overlap-line is-sans" id="web-overlap-left">Web</span>
+            <span class="web-overlap-line is-serif" id="web-overlap-right"><em>Directors.</em></span>
+          </div>
+          <h2 class="sr-only" id="web-heading">Web Directors</h2>
+
+          <% webDirectors.forEach((person, idx) => { %>
+            <article
+              class="web-stagger-card <%= idx % 2 === 0 ? 'is-web-lead' : 'is-web-offset' %> gallery-tilt-card"
+              data-web-card="<%= idx %>">
+              <div class="portrait-frame is-web-glass" data-web-reveal="<%= idx %>">
+                <% if (person.photo) { %>
+                  <img src="<%= person.photo %>" alt="<%= person.alt %>" loading="lazy" decoding="async">
+                <% } else { %>
+                  <div class="portrait-placeholder is-web-daylight" aria-hidden="true">
+                    <img src="/static/rotary_wheel_clean.svg" width="54" height="54" alt="" class="placeholder-wheel">
+                    <span><%= person.initials %></span>
+                  </div>
+                <% } %>
+              </div>
+              <div class="gallery-card-plate">
+                <span class="card-code"><%= person.code %></span>
+                <% if (person.hasName) { %>
+                  <span class="card-role-sub"><%= person.role %></span>
+                  <h3 class="card-person-name"><%= person.name %></h3>
+                <% } else { %>
+                  <h3 class="card-person-name is-role-display"><%= person.role %></h3>
+                <% } %>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ROOM 05: VIDEO EDITORS (CINEMA HORIZONTAL RAIL) & GRAPHIC DESIGNERS (ARCHED EXHIBITION)
+         ================================================================ -->
+    <section id="scene-creative-teams" class="creative-gallery-section" aria-labelledby="video-heading">
+      <!-- 5A · Video Editors Anamorphic Cinema Cutaway Strip -->
+      <div class="video-gallery-block" id="video-gallery-block">
+        <div class="container-shell video-head-split">
+          <div>
+            <span class="gallery-kicker">05A &middot; Motion &amp; Film</span>
+            <h2 class="editorial-section-title" id="video-heading">
+              Video <em>Editors.</em>
+            </h2>
+          </div>
+          <span class="video-ratio-tag" aria-hidden="true">2.39 : 1 &rarr; 16 : 9 &middot; ANAMORPHIC</span>
+        </div>
+
+        <div class="cinema-framing-band">
+          <div class="video-ribbon-strip is-top" id="video-ribbon-top" aria-hidden="true">
+            <span>BDU STEM &middot; 24 FPS</span>
+            <span>OBSERVE &middot; CUT &middot; SEQUENCE</span>
+            <span>BDU STEM MOTION</span>
+            <span>BDU STEM &middot; 24 FPS</span>
+            <span>OBSERVE &middot; CUT &middot; SEQUENCE</span>
+            <span>BDU STEM MOTION</span>
+            <span>BDU STEM &middot; 24 FPS</span>
+            <span>OBSERVE &middot; CUT &middot; SEQUENCE</span>
+          </div>
+
+          <div class="video-strip-viewport">
+            <div class="video-strip-track" id="video-strip-track">
+              <% videoEditors.forEach((person, idx) => { %>
+                <article class="cinema-frame-card gallery-tilt-card" data-video-card="<%= idx %>">
+                  <div class="portrait-frame is-widescreen" data-video-iris>
+                    <% if (person.photo) { %>
+                      <img src="<%= person.photo %>" alt="<%= person.alt %>" loading="lazy" decoding="async">
+                    <% } else { %>
+                      <div class="portrait-placeholder is-cinema-slate" aria-hidden="true">
+                        <svg class="viewfinder-reticle" viewBox="0 0 160 90" fill="none" preserveAspectRatio="none">
+                          <path d="M 10 22 L 10 10 L 24 10 M 136 10 L 150 10 L 150 22 M 10 68 L 10 80 L 24 80 M 136 80 L 150 80 L 150 68" />
+                          <path d="M 75 45 L 85 45 M 80 40 L 80 50" />
+                        </svg>
+                        <span class="cinema-frame-corner" aria-hidden="true"></span>
+                        <img src="/static/rotary_wheel_clean.svg" width="50" height="50" alt="" class="placeholder-wheel is-light">
+                        <span><%= person.initials %></span>
+                      </div>
+                    <% } %>
+                  </div>
+                  <div class="gallery-card-plate">
+                    <span class="card-code"><%= person.code %></span>
+                    <% if (person.hasName) { %>
+                      <span class="card-role-sub"><%= person.role %></span>
+                      <h3 class="card-person-name"><%= person.name %></h3>
+                    <% } else { %>
+                      <h3 class="card-person-name is-role-display"><%= person.role %></h3>
+                    <% } %>
+                  </div>
+                </article>
+              <% }); %>
+            </div>
+          </div>
+
+          <div class="video-ribbon-strip is-bottom" id="video-ribbon-bottom" aria-hidden="true">
+            <span>STORY IN RHYTHM</span>
+            <span>BAHIR DAR YOUTH</span>
+            <span>FRAME BY FRAME</span>
+            <span>STORY IN RHYTHM</span>
+            <span>BAHIR DAR YOUTH</span>
+            <span>FRAME BY FRAME</span>
+            <span>STORY IN RHYTHM</span>
+            <span>BAHIR DAR YOUTH</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5B · Graphic Designers Editorial Lookbook Spread -->
+      <div class="design-lookbook-block" id="design-arch-block" aria-labelledby="design-heading">
+        <div class="container-shell">
+          <div class="design-spread-head">
+            <div class="gallery-room-head is-compact">
+              <span class="gallery-kicker">05B &middot; Visual Identity</span>
+              <h2 class="editorial-section-title" id="design-heading">
+                Graphic <em>Designers.</em>
+              </h2>
+            </div>
+            <div class="design-index-range" aria-hidden="true">
+              <% graphicDesigners.forEach((person, idx) => { %>
+                <span><%= person.code %></span><% if (idx < graphicDesigners.length - 1) { %><span class="design-range-rule"></span><% } %>
+              <% }); %>
+            </div>
+          </div>
+
+          <div class="design-lookbook-stage">
+            <% graphicDesigners.forEach((person, idx) => { %>
+              <% const isWideAnchor = idx % 2 === 0; %>
+              <article
+                class="lookbook-person-card <%= isWideAnchor ? 'lookbook-card-wide' : 'lookbook-card-counter' %> gallery-tilt-card"
+                data-design-card="<%= idx %>">
+                <div class="portrait-frame lookbook-matte-frame">
+                  <div class="lookbook-curtain" data-lookbook-curtain="<%= idx %>">
+                    <% if (person.photo) { %>
+                      <img src="<%= person.photo %>" alt="<%= person.alt %>" class="lookbook-media" loading="lazy" decoding="async">
+                    <% } else { %>
+                      <div class="portrait-placeholder lookbook-inner-surface <%= isWideAnchor ? 'is-tone-alabaster' : 'is-tone-mist' %>" aria-hidden="true">
+                        <img src="/static/rotary_wheel_clean.svg" width="52" height="52" alt="" class="placeholder-wheel">
+                        <span class="is-serif-glyph"><%= person.initials %></span>
+                      </div>
+                    <% } %>
+                  </div>
+                </div>
+                <div class="gallery-card-plate">
+                  <span class="card-code"><%= person.code %></span>
+                  <% if (person.hasName) { %>
+                    <span class="card-role-sub"><%= person.role %></span>
+                    <h3 class="card-person-name"><%= person.name %></h3>
+                  <% } else { %>
+                    <h3 class="card-person-name is-role-display"><%= person.role %></h3>
+                  <% } %>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="/static/main.js"></script>
+  <script src="/static/team-cinema.js"></script>
+</body>
+</html>

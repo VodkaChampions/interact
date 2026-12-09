@@ -1,0 +1,123 @@
+<%
+  const isHome = currentPage === 'home';
+  const topHref = isHome ? '#intro-track' : (currentPage === 'team' ? '#team-top' : (currentPage === 'gallery' ? '#gallery-top' : '#projects-top'));
+  const brandHref = isHome ? '#intro-track' : '/';
+  const sectionHref = (hash) => (isHome ? hash : `/${hash}`);
+%>
+  <!-- Ambient WebGL Fluid Simulation Canvas -->
+  <canvas id="fluid-bg" aria-hidden="true"></canvas>
+
+  <!-- Split Top-Corner Brand & Studio Telemetry (Unboxed Floating Chrome) -->
+  <a id="nav-brand" class="nav-brand" href="<%= brandHref %>" aria-label="Interact Club of BDU STEM Center — <%= isHome ? 'Back to top' : 'Home' %>">
+    <span class="nav-brand-wheel" aria-hidden="true">
+      <img src="/static/rotary_wheel_clean.svg" width="18" height="18" alt="">
+    </span>
+    <span class="nav-brand-copy">
+      <span class="nav-brand-name">Interact</span>
+      <span class="nav-brand-sub">BDU STEM</span>
+    </span>
+  </a>
+
+  <div id="nav-status" class="nav-status" aria-hidden="true">
+    <span>Bahir Dar &middot; <time id="nav-eat-time">--:--</time> EAT</span>
+  </div>
+
+  <!-- Unconventional Bottom-Centered Proximity Floating Dock (Black Dock Buttons) -->
+  <nav id="main-nav" aria-label="Main navigation">
+    <a id="nav-top-orb" class="dock-orb" href="<%= topHref %>" aria-label="Scroll to top">
+      <svg class="dock-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="dock-ring-track" cx="22" cy="22" r="19" />
+        <circle class="dock-ring-fill" cx="22" cy="22" r="19" />
+      </svg>
+      <span class="dock-orb-arrow" aria-hidden="true">&uarr;</span>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a id="nav-about" class="nav-dock-btn" href="<%= sectionHref('#about-section') %>">
+          <span class="nav-btn-dot" aria-hidden="true"></span>
+          <span class="nav-btn-roll">
+            <span class="nav-btn-text">About Us</span>
+            <span class="nav-btn-text nav-btn-text-hover" aria-hidden="true">About Us</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a id="nav-what-we-do" class="nav-dock-btn" href="<%= sectionHref('#projects-section') %>">
+          <span class="nav-btn-dot" aria-hidden="true"></span>
+          <span class="nav-btn-roll">
+            <span class="nav-btn-text">What We Do</span>
+            <span class="nav-btn-text nav-btn-text-hover" aria-hidden="true">What We Do</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a id="nav-projects-page" class="nav-dock-btn<%= currentPage === 'projects' ? ' is-active' : '' %>" href="/projects">
+          <span class="nav-btn-dot" aria-hidden="true"></span>
+          <span class="nav-btn-roll">
+            <span class="nav-btn-text">Projects and Events</span>
+            <span class="nav-btn-text nav-btn-text-hover" aria-hidden="true">Projects and Events</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a id="nav-team-page" class="nav-dock-btn<%= currentPage === 'team' ? ' is-active' : '' %>" href="/team">
+          <span class="nav-btn-dot" aria-hidden="true"></span>
+          <span class="nav-btn-roll">
+            <span class="nav-btn-text">Our Team</span>
+            <span class="nav-btn-text nav-btn-text-hover" aria-hidden="true">Our Team</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a id="nav-gallery-page" class="nav-dock-btn<%= currentPage === 'gallery' ? ' is-active' : '' %>" href="/gallery">
+          <span class="nav-btn-dot" aria-hidden="true"></span>
+          <span class="nav-btn-roll">
+            <span class="nav-btn-text">Gallery</span>
+            <span class="nav-btn-text nav-btn-text-hover" aria-hidden="true">Gallery</span>
+          </span>
+        </a>
+      </li>
+      <li class="nav-cta-item">
+        <a id="nav-contact" class="nav-dock-btn nav-contact-btn" href="<%= sectionHref('#contact-section') %>">
+          <span class="nav-btn-dot" aria-hidden="true"></span>
+          <span class="nav-btn-roll">
+            <span class="nav-btn-text">Contacts</span>
+            <span class="nav-btn-text nav-btn-text-hover" aria-hidden="true">Contacts</span>
+          </span>
+          <span class="nav-cta-badge" aria-hidden="true">&#8599;</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-overlay">
+    <span></span>
+    <span></span>
+  </button>
+
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay">
+    <nav class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <div>
+        <div class="mobile-nav-header">
+          <a class="mobile-nav-brand" href="<%= brandHref %>">
+            <span class="dot" aria-hidden="true"></span>
+            <span><%= club.shortName %></span>
+          </a>
+          <button class="mobile-nav-close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="<%= sectionHref('#about-section') %>">About Us</a></li>
+          <li><a href="<%= sectionHref('#projects-section') %>">What We Do</a></li>
+          <li><a href="/projects">Projects and Events</a></li>
+          <li><a href="/team">Our Team</a></li>
+          <li><a href="/gallery">Gallery</a></li>
+          <li class="mobile-nav-action-item"><a class="btn-primary mobile-contact-btn" href="<%= sectionHref('#contact-section') %>">Contacts &rarr;</a></li>
+        </ul>
+      </div>
+      <div class="mobile-nav-footer">
+        <p><%= club.sponsor %></p>
+        <small>Bahir Dar University STEM Center</small>
+      </div>
+    </nav>
+  </div>
